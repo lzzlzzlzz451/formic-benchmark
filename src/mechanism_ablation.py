@@ -17,10 +17,17 @@ CONFIGS = {
 }
 
 
+ABLATION_PARAMS = ("EXPLORE_BASE", "EXPLORE_GAIN", "EXPLORE_DIFFUSE", "SOFT_SEP_GAIN")
+
+
 def one(args):
     import generate_scenarios as GG
     from replicates import metrics_from_sim
     scen, seed, cfg_name, overrides = args
+    if not hasattr(GG, "_ABLATION_DEFAULTS"):
+        GG._ABLATION_DEFAULTS = {k: getattr(GG, k) for k in ABLATION_PARAMS}
+    for k, v in GG._ABLATION_DEFAULTS.items():
+        setattr(GG, k, v)  # 进程会接连执行多个任务, 先恢复默认值, 防止上一个任务的关闭残留
     for k, v in overrides.items():
         setattr(GG, k, v)
     cfgs = {c["name"]: c for c in GG.build_scenarios()}

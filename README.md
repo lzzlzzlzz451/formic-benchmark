@@ -36,4 +36,4 @@ every run reproducible.
 ## Citation
 
 - Dataset (node states, interaction edges, animations, audit artifacts): https://doi.org/10.5281/zenodo.22934801
-- Code release v1.0.0: https://doi.org/10.5281/zenodo.22934803
+- Code release v1.0.1: https://doi.org/10.5281/zenodo.22934803
