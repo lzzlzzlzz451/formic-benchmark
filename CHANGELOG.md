@@ -2,6 +2,15 @@
 
 All notable changes to the FORMIC benchmark are documented here.
 
+## v1.0.2 (2026-11-28)
+
+### Changed
+
+- Packaging only. The dataset archive on Zenodo is now one zip file
+  (`formic_ant_swarm_dataset_v1.0.2.zip`) instead of 43 split parts. The data
+  files are unchanged: every file in the archive is identical to v1.0.1, and
+  only this changelog was updated.
+
 ## v1.0.1 (2026-11-27)
 
 ### Fixed
